@@ -124,8 +124,31 @@
   color: var(--text);
 }
 
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-copy strong {
+  font-size: 15px;
+  letter-spacing: 1.8px;
+}
+
+.brand-copy small {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 7px;
+  letter-spacing: 2.2px;
+  font-weight: 800;
+}
+
 .brand-light {
   color: white;
+}
+
+.brand-light .brand-copy small {
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .brand-mark {
@@ -1129,6 +1152,87 @@
   display: none;
 }
 
+.typing-indicator {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.typing-avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e1e7f7;
+  color: #6274a3;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.typing-dots {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 15px 15px 15px 4px;
+  background: var(--bubble);
+  padding: 0 12px;
+}
+
+.typing-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: typingBounce 1s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.toast {
+  position: fixed;
+  z-index: 200;
+  right: 24px;
+  bottom: 24px;
+  max-width: 340px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 18px 50px rgba(8, 12, 24, 0.22);
+  padding: 10px 14px 10px 10px;
+  font-size: 12px;
+  animation: pickerEnter 0.2s ease;
+}
+
+.toast span {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(70, 199, 141, 0.12);
+  color: #46c78d;
+  font-weight: 900;
+}
+
+.toast-error span {
+  background: rgba(241, 109, 103, 0.12);
+  color: var(--coral);
+}
+
 @keyframes cardEnter {
   from { opacity: 0; transform: translateY(12px) scale(0.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1157,6 +1261,11 @@
 @keyframes modalEnter {
   from { opacity: 0; transform: translateY(8px) scale(0.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-4px); opacity: 1; }
 }
 
 @media (max-width: 760px) {
